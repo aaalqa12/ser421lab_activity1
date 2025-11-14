@@ -1,0 +1,101 @@
+# The root Query type defines the entry points for querying data.
+type Query {
+    # Fetch a list of authors.
+    authors: [Author]
+
+    # Fetch an author by their unique ID.
+    authorById(id: ID): Author
+
+    # Fetch a list of books.
+    books: [Book]
+
+    # Fetch a book by its ISBN (International Standard Book Number).
+    bookByISBN(isbn: String): Book
+
+    # 1. Add an API to get a list of Books based on an authorId.
+    booksByAuthorId(authorId: ID): [Book]
+
+    # 2. Add an API to get a list of Books based on a substring of the Title.
+    booksByTitle(title: String): [Book]
+
+    # 3. Add an API to get a list of Authors based on a lastName.
+    authorsByLastName(lastName: String): [Author]
+
+    # 6. Add an API to get a list of all Book titles written by Authors with a given first name.
+    bookTitlesByAuthorFirstName(firstName: String): [String]
+}
+
+# Represents a book in the system.
+type Book {
+    # The ISBN (International Standard Book Number) of the book.
+    isbn: String
+
+    # The title of the book.
+    title: String
+
+    # The unique ID of the author of the book.
+    authorId: ID
+}
+
+# Represents an author who writes books.
+type Author {
+    # The unique ID of the author.
+    id: ID
+
+    # The first name of the author.
+    firstName: String
+
+    # The last name of the author.
+    lastName: String
+
+    # A list of books written by the author.
+    books: [Book]
+}
+
+# Input type for adding a new author.
+input AddAuthorInput {
+    # The first name of the author.
+    firstName: String
+
+    # The last name of the author.
+    lastName: String
+}
+
+# Input type for adding a new book.
+input AddBookInput {
+    # The ISBN (International Standard Book Number) of the book.
+    isbn: String
+
+    # The title of the book.
+    title: String
+
+    # The unique ID of the author of the book.
+    authorId: ID
+}
+
+# Payload returned after successfully adding an author.
+type AddAuthorPayload {
+    # The newly added author.
+    author: Author
+}
+
+# Payload returned after successfully adding a book.
+type AddBookPayload {
+    # The newly added book.
+    book: Book
+}
+
+# The root Mutation type defines the entry points for mutating data.
+type Mutation {
+    # Add a new author to the system.
+    addAuthor(input: AddAuthorInput): AddAuthorPayload
+
+    # Add a new book to the system.
+    addBook(input: AddBookInput): AddBookPayload
+
+    # 4. Add an API to update an Author’s lastName based on the Author’s id. If successful return the old last name, else return null.
+    updateAuthorLastName(id: ID, newLastName: String): String
+
+    # 5. Add an API to delete a Book given it’s ISBN. If successful return the ISBN otherwise return null.
+    deleteBookByISBN(isbn: String): String
+}
